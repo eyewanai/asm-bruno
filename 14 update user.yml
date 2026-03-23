@@ -1,0 +1,35 @@
+info:
+  name: update user
+  type: http
+  seq: 14
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/v1/users/{{userId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated Name",
+        "role": "admin",
+        "is_active": true,
+        "password": "NewPassword123!"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-owner-or-admin-jwt-here
+    - name: userId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

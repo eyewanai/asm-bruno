@@ -1,0 +1,33 @@
+info:
+  name: create user
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/users"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "analyst@example.com",
+        "password": "ChangeMe123!",
+        "name": "Analyst User",
+        "role": "analyst"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-owner-or-admin-jwt-here
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

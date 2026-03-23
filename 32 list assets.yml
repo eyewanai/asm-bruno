@@ -1,0 +1,30 @@
+info:
+  name: list assets
+  type: http
+  seq: 32
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/assets?brand_id={{brandId}}"
+  params:
+    - name: brand_id
+      value: "{{brandId}}"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-jwt-here
+    - name: brandId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: create brand
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/brands"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Acme",
+        "description": "Primary brand"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-jwt-here
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

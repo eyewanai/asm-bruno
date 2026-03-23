@@ -1,0 +1,26 @@
+info:
+  name: trigger asset scan
+  type: http
+  seq: 35
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/assets/{{assetId}}/scan"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-jwt-here
+    - name: assetId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

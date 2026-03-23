@@ -1,0 +1,32 @@
+info:
+  name: get scan results batch
+  type: http
+  seq: 43
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/scans/results"
+  body:
+    type: json
+    data: |-
+      {
+        "scanner_ids": [
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-jwt-here
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

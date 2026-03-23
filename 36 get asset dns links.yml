@@ -1,0 +1,36 @@
+info:
+  name: get asset dns links
+  type: http
+  seq: 36
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/assets/dns-links"
+  body:
+    type: json
+    data: |-
+      {
+        "brand_id": {{brandId}},
+        "ips": [
+          "1.1.1.1",
+          "8.8.8.8"
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
+    - name: token
+      value: paste-jwt-here
+    - name: brandId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
